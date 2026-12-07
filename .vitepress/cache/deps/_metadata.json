@@ -1,0 +1,32 @@
+{
+  "hash": "0a57c115",
+  "configHash": "7836e1bd",
+  "lockfileHash": "ccf04bd2",
+  "browserHash": "65fddd1c",
+  "optimized": {
+    "vitepress > @vue/devtools-api": {
+      "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
+      "file": "vitepress_n_@vue_devtools-api.js",
+      "fileHash": "fc1bbb28",
+      "needsInterop": false
+    },
+    "vitepress > @vueuse/core": {
+      "src": "../../../node_modules/@vueuse/core/dist/index.js",
+      "file": "vitepress_n_@vueuse_core.js",
+      "fileHash": "1720a7a3",
+      "needsInterop": false
+    },
+    "vue": {
+      "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "0dda92f2",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "vue.runtime.esm-bundler-CF7CeRuV": {
+      "file": "vue.runtime.esm-bundler-CF7CeRuV.js",
+      "isDynamicEntry": false
+    }
+  }
+}

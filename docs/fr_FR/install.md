@@ -50,11 +50,11 @@ Vous pouvez lancer la commande `zcat /proc/config.gz | grep -w CONFIG_KALLSYMS` 
 **Supporte uniquement les noyaux d'Android 3.18 à 6.12.**
 :::
 
-::: NOTE SUR LA COMPATIBILITÉ DU NOYAU 6.6
-Le noyau 6.6 a été seulement testé sur des appareils OnePlus et Xiaomi. Pour des appareils d'autres marques, veuillez vous référez aux conditions d'usage.
+::: warning NOTE SUR LA COMPATIBILITÉ DU NOYAU 6.6
+Le noyau 6.6 a été seulement testé sur des appareils OnePlus et Xiaomi. Pour des appareils d'autres marques, veuillez vous référez aux conditions réelles d'utilisation.
 :::
 
-## Patch {#how-to-patch}
+## Patching {#how-to-patch}
 
 Il y a plusieurs moyens d'installer APatch.
 
@@ -62,11 +62,11 @@ Il y a plusieurs moyens d'installer APatch.
 
 1. Téléchargez la dernière version d'APatch sur [GitHub](https://github.com/bmax121/APatch/releases).
 
-2. Appuyez sur le bouton ![Patch Button](/PButton.png) dans le coin supérieur droit, et appuyez sur `Select a boot image to patch`.
+2. Appuyez sur le bouton Patch ![Patch Button](/PButton.png) dans le coin supérieur droit, et appuyez sur `Select a boot image to patch`.
 
 3. Séléctionnez votre `boot.img`.
 
-4. Créez une SuperKey et une SuperKey card. La SuperKey devrait mesurer entre **8 et 63 caractères et inclure des chiffres et des lettres, mais pas de caractères spéciaux**. Elle sera utilisée plus tard pour débloquer les privilèges root.
+4. Créez une SuperKey et une SuperKey Card. La SuperKey devrait mesurer entre **8 et 63 caractères et inclure des chiffres et des lettres, mais pas de caractères spéciaux**. Elle sera utilisée plus tard pour débloquer les privilèges root.
 
 ::: warning Attention
 Il est absolument interdit de créer des clés faibles comme `12345678`. Les dernières versions d'APatch [requerront l'utilisation de clés sécurisées](/warn).
@@ -84,7 +84,7 @@ Vous pouvez aller sur le projet de [KernelPatch](https://github.com/bmax121/Kern
 
 #### Windows
 
-1. Téléchargez `kptools-msys2-win.7z` et `kpimg-android`. Extrayez-les vers le même dossier pour une utilisation pratique.
+1. Téléchargez `kptools-msys2-win.7z` et `kpimg-android`. Extrayez-les vers le même dossier pour une utilisation plus pratique.
 
 2. Exécutez cette commande :
 
@@ -92,7 +92,7 @@ Vous pouvez aller sur le projet de [KernelPatch](https://github.com/bmax121/Kern
 kptools.exe unpack boot.img
 ```
 
-Pour dépaqueter la `boot.img` et obtenir le fichier du noyau. Renommez ce noyau **noyau-b**. (noyau-b peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas supportés).
+Pour dépaqueter la `boot.img` et obtenir le fichier du noyau. Renommez ce noyau **noyau-b**. (noyau-b peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas pris en charge).
 
 Les utilisateurs de Windows peuvent patcher avec `CMD` ou `PowerShell`.
 
@@ -105,7 +105,7 @@ kptools.exe -p --image noyau-b --skey "YourKey" --kpimg kpimg-android --out noya
 Alternativement, il est recommandé d'utiliser `WSL` avec `Linux` pour patcher :
 
 ```cmd
-./kptools-linux -p --image noyau-b --skey "YourKey" --kpimg kpimg-android --out noyau
+./kptools-linux -p --image noyau-b --skey "VotreClé" --kpimg kpimg-android --out noyau
 ```
 
 Si aucune erreur n'a été signalée durant le patching, exécutez la commande suivante :
@@ -133,7 +133,7 @@ Pour dépaqueter la `boot.img` et obtenir le fichier du noyau. Renommez ce noyau
 Lancez cette commande pour patcher :
 
 ```sh
-./kptools-linux -p --image noyau-b --skey "YourKey" --kpimg kpimg-android --out noyau
+./kptools-linux -p --image noyau-b --skey "VotreClé" --kpimg kpimg-android --out noyau
 ```
 
 Si aucune erreur n'a été signalée durant le patching, exécutez la commande suivante :
@@ -144,20 +144,17 @@ Si aucune erreur n'a été signalée durant le patching, exécutez la commande s
 
 Pour empaqueter et générer l'image. La `new-boot.img` générée est l'image patchée.
 
-::: info
+::: info Info
 Vous pouvez aussi essayer le [Patching en ligne](https://kernelpatch-on-web.pages.dev/).
 :::
 
-::: tip
-Vous pouvez écrire le paramètre `--help` ,ce qui fait `kptools --help`, pour obtenir tous les paramètres disponibles.
+::: tip Astuce
+Vous pouvez écrire le paramètre `--help` , ce qui donne `kptools --help`, pour obtenir tous les paramètres disponibles.
 :::
 
-### Commandes et commentaires de KP:
+### Commandes et commentaires de KP :
 
-::: info
-Vous pouvez cliquer [ici](https://exame.apatch.top/) pour essayer.
-:::
-_Note du traducteur_
+_Note de traduction_
 Les commandes affichées ici ont été traduites, mais l'utilitaire d'aide du logiciel est en anglais !
 
 
@@ -192,11 +189,11 @@ Options:
   -D, --extra-detach               Détache des objets supplémentaires précédents des patchs.
 ```
 
-## Flash
+## Flashing
 
 ### En utilisant Fastboot
 
-::: info
+::: info Info
 Les commandes de fastboot sont pratiques, stables, et faciles à réparer en cas d'erreur. Nous recommandons fortement d'utiliser cette méthode pour le flash.
 
 :::
@@ -213,7 +210,7 @@ Quand vous entrez dans le mode fastboot, lancez cette commande :
 fastboot flash boot boot.img
 ```
 
-::: tip
+::: tip Astuce
 Si votre appareil supporte `fastboot boot`, vous pouvez utiliser la commande `fastboot boot boot.img` pour démarrer le système avant de flasher l'image. Si des problèmes inattendus se produisent, redémarrez simplement votre appareil, et il devrait démarrer correctement.
 :::
 
@@ -244,7 +241,7 @@ APatch-10888-release.zip
 
 Après l'avoir fait, vous pourrez flasher ce fichier `.zip` via la fonctionnalité de flash des environnements de récupération tiers. APatch sera automatiquement installé, tout comme Magisk.
 
-::: tip
+::: tip Astuce
 Tout comme la fonctionnalité Flash, la commande `adb sideload` fournie par l'environnement de récupération android est aussi supportée.
 :::
 
@@ -273,7 +270,7 @@ APatch-10888-release-uninstall.zip
 ```
 
 Après l'avoir fait, vous pourrez flasher ce fichier `.zip` via la fonctionnalité de flash des environnements de récupération tiers. APatch sera automatiquement désinstallé, tout comme Magisk.
-::: tip
+::: tip Astuce
 Tout comme la fonctionnalité Flash, la commande `adb sideload` fournie par l'environnement de récupération Android est aussi supportée.
 :::
 
@@ -286,5 +283,5 @@ fastboot flash boot PATH/TO/boot.img
 ```
 
 ::: warning Attention
-**N'UTILISEZ PAS** `init_boot`!
+**N'UTILISEZ PAS** `init_boot` !
 :::

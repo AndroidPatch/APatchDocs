@@ -1,6 +1,6 @@
 # Guide de développement pour AndroidPatch Module {#introduction}
 
-APatch forunit un mécanisme modulaire (AndroidPatch Module) pour modifier une partition du système tout en préservant son intégrité. Ce mécanisme est souvent connu comme `systemless`.
+APatch fournit un mécanisme modulaire (AndroidPatch Module) pour modifier une partition du système tout en préservant son intégrité. Ce mécanisme est souvent connu comme `systemless` (littéralement sans-système).
 
 L'implémentation des modules d'APatch a été copiée et modifiée de [KernelSU](https://github.com/tiann/KernelSU).
 
@@ -30,6 +30,7 @@ Si vous vous mettez à jour d'une version basée sur SuperKey, vous **devriez** 
 APatch embarque un binaire de BusyBox complet en fonctionnalités (avec support complet de SELinux). L'exécutable est situé à `/data/adb/ap/bin/busybox`.
 Le BusyBox d'APatch supporte le "Mode automatique du Shell ASH" activable à l'exécution (runtime toggle-able).
 Ce que ce Mode Automatique veut dire, c'est que quand vous exécutez le shell de `ash` , chaque commande sans exception utilisera l'applet de BusyBox, qu'importe ce qui est défini dans `PATH`.
+
 Par exemple, des commandes comme `ls`, `rm`, `chmod` **n'utiliseront PAS** ce qui se trouve dans `PATH` (pour le cas d'Android ce sera par défaut `/system/bin/ls`, `/system/bin/rm` et `/system/bin/chmod` respectivement), mais elles vont directement appeler les applets internes de BusyBox.
 Ce qui assure que le script s'exécute toujours dans un environnement prévisible avec la suite de commande complète, qu'importe la version d'Android sur laquelle il tourne.
 Pour forcer une commande à ne pas utiliser BusyBox, vous devrez l'appeler par son chemin complet.
@@ -51,7 +52,7 @@ L'emplacement de BusyBox a été changé de `/data/adb/ksu/bin/busybox` à `/dat
 Le BusyBox d'APatch utilise désormais le fichier binaire compilé directement depuis le projet Magisk. **Merci Magisk!** Par conséquent, vous n'avez pas à vous soucier des problèmes de compatibilités des scripts entre Magisk et APatch, puisqu'ils sont exactement pareils !
 :::
 
-## Modules APM {#APatch-modules}
+## Modules APatch {#APatch-modules}
 
 Un module d'APatch est un dossier placé dans `/data/adb/modules` avec la structure suivante :
 
@@ -88,7 +89,7 @@ Un module d'APatch est un dossier placé dans `/data/adb/modules` avec la struct
 |   ├── uninstall.sh        <--- Ce script sera exécuté quand APatch supprimera votre module
 |   ├── action.sh           <--- Ce script sera exécuté quand l'utilisateur appuiera sur le bouton Action dans le gestionnaire d'APatch
 │   ├── system.prop         <--- Les propriétés indiquées dans ce fichier seront chargés comme des propriétés du système par resetprop
-│   ├── sepolicy.rule       <--- Des Règles sepolicy personnalisées
+│   ├── sepolicy.rule       <--- Des règles sepolicy personnalisées
 │   │
 │   │      *** Sont générés automatiquement, NE LES CRÉÉZ/MODIFIEZ PAS***
 │   │
@@ -110,7 +111,7 @@ Un module d'APatch est un dossier placé dans `/data/adb/modules` avec la struct
 
 ::: tip DIFFÉRENCES PAR RAPPORT À MAGISK
 APatch n'a pas Zygisk d'inclus, donc il n'y a pas de contenu qui y est relié dans le module.
-Cependant, vous pouvez suivre : [Zygisk Support?](/faq#zygisk-support) pour prendre en charge les modules utilisant Zygisk. Dans ce cas, le contenu du module Zygisk est le même que dans Magisk.
+Cependant, vous pouvez suivre [Prise en charge de Zygisk ?](/faq#zygisk-support) pour prendre en charge les modules utilisant Zygisk. Dans ce cas, le contenu du module Zygisk est le même que dans Magisk.
 :::
 
 ### module.prop

@@ -43,8 +43,8 @@ Vous pouvez seulement installer KernelPatch, mais ça ne vous permettra pas d'ut
 ## Qu'est-ce que SuperKey ?
 
 KernelPatch ajoute un nouvel appel système (syscall) pour fournir toutes les ressources dont les applications et les programmes ont besoin dans l'espace utilisateur, et cet appel système est connu sous le nom de **SuperCall**. 
-Quand une application ou un programme essaye d'invoquer **SuperCall**, un identifiant appelé **SuperKey** doit être renseigné. L'invocation de **SuperCall** ne sera réussie que si **SuperKey** est valide. Si elle est
-invalide, le programme appelant ne sera pas affecté.
+
+Quand une application ou un programme essaye d'invoquer **SuperCall**, un identifiant appelé **SuperKey** doit être renseigné. L'invocation de **SuperCall** ne sera réussie que si **SuperKey** est valide. Si elle est invalide, le programme appelant ne sera pas affecté.
 
 ## Comment APatch gère-t-il SELinux ?
 
@@ -110,7 +110,7 @@ Nous ne pouvons pas supporter Shamiko car il est propriétaire.
 **Tout problème causé par Shamiko ne sera pas traité par les développeurs d'APatch. Son utilisation est sous votre responsabilité.**
 :::
 
-## Zygisk support? {#zygisk-support}
+## Zygisk support ? {#zygisk-support}
 
 Comme KernelSU, APatch n'a pas Zygisk d'inclus.
 
@@ -127,11 +127,11 @@ Grâce aux efforts de la communauté, plusieurs APM ou modules Magisk sont compa
 Vous pouvez choisir une des implémentations ci-dessus ou utiliser la vôtre.
 
 ::: warning Attention
-Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité,la fonctionnalité , la stabilité , ou tout autre élément relié à Zygisk. 
+Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité, le fonctionnment , la stabilité, ou tout autre élément relié à Zygisk. 
 
 Si vous rencontrez des problèmes avec une implémentation de Zygisk, **NE NOUS REMONTEZ PAS**  votre bug directement, dites-le aux développeurs de votre implémentation d'abord.
 :::
 
-## Le détecteur de rooting rencontre des problèmes
+## Le détecteur de root rencontre des problèmes
 
 Si vos logiciels fonctionnent correctement, ne vous inquiétez pas trop à propos de cela.
