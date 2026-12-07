@@ -93,7 +93,7 @@ Voici 2 solutions pour faire tourner LSPosed sur APatch:
 2. Si vous avez seulement besoin de LSPosed sans les autres fonctionnalités de Zygisk, vous pouvez essayer [Zloader](https://github.com/Mufanc/z-loader) [for LSPosed](https://t.me/mufanc_chan/28).
 
 ::: warning Attention
-Zloader **N'EST PAS** compatible avec une autre implémentation Zygisk, and vous ne pourrez pas utiliser des modules qui en dépendent non plus. Veuillez désactiver Zygisk et autres modules associés avant d'installer Zloader.
+Zloader **N'EST PAS** compatible avec une autre implémentation Zygisk, et vous ne pourrez pas utiliser des modules qui en dépendent non plus. Veuillez désactiver Zygisk et autres modules associés avant d'installer Zloader.
 :::
 
 ::: danger Danger
@@ -110,24 +110,24 @@ Nous ne pouvons pas supporter Shamiko car il est propriétaire.
 **Tout problème causé par Shamiko ne sera pas traité par les développeurs d'APatch. Son utilisation est sous votre responsabilité.**
 :::
 
-## Zygisk support ? {#zygisk-support}
+## Prise en charge de Zygisk ? {#zygisk-support}
 
 Comme KernelSU, APatch n'a pas Zygisk d'inclus.
 
 Grâce aux efforts de la communauté, plusieurs APM ou modules Magisk sont compatibles avec APatch et vous permettront d'installer Zygisk. Vous trouverez ci-dessous quelques APM pour faire exécuter Zygisk :
 
-- [ZygiskNext](https://github.com/Dr-TSNG/ZygiskNext): Le premier à avoir supporté un environnement pour KernelSU, et supporte les fonctionnalités les plus compréhensives. Il s'agit d'une implémentation complète, avec des fonctionnalités supplémentaires, basées sur Zygisk ou extérieurs. La version `0.9.1.1` et toutes les versions précedentes sont libres, alors que les versions après celle-ci sont devenues propriétaires. Cet APM supporte initialement APatch `1.0.3`.
+- [ZygiskNext](https://github.com/Dr-TSNG/ZygiskNext): Le premier à avoir supporté un environnement pour KernelSU, et supporte les fonctionnalités les plus compréhensives. Il s'agit d'une implémentation complète, avec des fonctionnalités supplémentaires, basées sur Zygisk ou extérieurs. La version `0.9.1.1` et toutes les versions précédentes sont libres, alors que les versions après celle-ci sont devenues propriétaires. Cet APM supporte initialement APatch `1.0.3`.
 
 - [Zygisk_mod](https://github.com/Admirepowered/Zygisk_mod): Avant que ZygiskNext ne supporte APatch officiellement, cet APM comptait le faire. Depuis que ZygiskNext offre un support officiel, Zygisk_mod a été abandonné, mais il est toujours disponible.
 
 - [ReZygisk](https://github.com/PerformanC/ReZygisk): Une implémentation libre de Zygisk après que ZygiskNext soit devenu propriétaire. Étant toujours en développement précoce, cet APM ne supporte pas certaines fonctionnalités présentes dans ZygiskNext.
 
-- [NeoZygisk](https://github.com/JingMatrix/NeoZygisk): Une autre implémentation libre de Zygisk après celle citée plus haut, qui vise seulement un environnement minimal en retirant le plus de parties possible. Le design de son API est directement inspirée par celle de Magisk, ce qui fait de cet implémentation, techniquement, une version plus proche du Zygisk original.
+- [NeoZygisk](https://github.com/JingMatrix/NeoZygisk): Une autre implémentation libre de Zygisk après celle citée plus haut, qui vise seulement un environnement minimal en retirant le plus de parties possible. Le design de son API est directement inspirée par celle de Magisk, ce qui fait de cette implémentation, techniquement, une version plus proche du Zygisk original.
 
 Vous pouvez choisir une des implémentations ci-dessus ou utiliser la vôtre.
 
 ::: warning Attention
-Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité, le fonctionnment , la stabilité, ou tout autre élément relié à Zygisk. 
+Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité, le fonctionnement , la stabilité, ou tout autre élément relié à Zygisk. 
 
 Si vous rencontrez des problèmes avec une implémentation de Zygisk, **NE NOUS REMONTEZ PAS**  votre bug directement, dites-le aux développeurs de votre implémentation d'abord.
 :::

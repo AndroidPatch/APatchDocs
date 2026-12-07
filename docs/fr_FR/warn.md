@@ -1,5 +1,3 @@
-# Informations de sécurité
-
 # Alerte de sécurité
 
 ::: info Info

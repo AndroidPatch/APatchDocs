@@ -14,7 +14,7 @@
 
 5. Sauvegarder la `boot.img` que vous avez extraite sur un ordinateur, disque USB, ou sur un autre appareil. Si une erreur se produit, vous pourrez reflasher votre `boot.img` via fastboot pour réparer votre appareil.
 
-::: tip
+::: tip Astuce
 1. Assurez-vous d'utiliser les dernières versions d'ADB et de fastboot et d'en savoir un peu sur ces outils. S'ils vous semblent nouveaux, nous vous recommandons de faire quelques recherches pour en apprendre plus sur eux.
 
 2. APatch patchera toujours la `boot.img` de n'importe quel appareil. N'essayez pas de patcher ou de flasher `init_boot` ou d'autres images de partitions. Les développeurs d'APatch ne seront pas responsables pour l'échec du patch ou du démarrage.
@@ -69,7 +69,7 @@ Il y a plusieurs moyens d'installer APatch.
 4. Créez une SuperKey et une SuperKey Card. La SuperKey devrait mesurer entre **8 et 63 caractères et inclure des chiffres et des lettres, mais pas de caractères spéciaux**. Elle sera utilisée plus tard pour débloquer les privilèges root.
 
 ::: warning Attention
-Il est absolument interdit de créer des clés faibles comme `12345678`. Les dernières versions d'APatch [requerront l'utilisation de clés sécurisées](/warn).
+Il est absolument interdit de créer des clés faibles comme `12345678`. Les dernières versions d'APatch [requerront l'utilisation de clés sécurisées](/fr_FR/warn).
 :::
 
 5. Appuyez sur Start et attendez 1 minute. Après que le patch ait été complété avec succès, le chemin de la `boot.img` patchée sera affiché. Par exemple: `/storage/emulated/0/Download/apatch_version_version_randomletter.img`.
@@ -198,7 +198,7 @@ Les commandes de fastboot sont pratiques, stables, et faciles à réparer en cas
 
 :::
 
-Connectez votre appareil avec `ADB` and exécutez la commande suivante pour entrer dans le mode fastboot :
+Connectez votre appareil avec `ADB` et exécutez la commande suivante pour entrer dans le mode fastboot :
 
 ```sh
 adb reboot bootloader
