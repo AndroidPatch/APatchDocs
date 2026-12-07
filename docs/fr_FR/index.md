@@ -19,14 +19,8 @@ hero:
     - theme: alt
       text: Contribuer à la documentation
       link: https://github.com/AndroidPatch/APatchDocs
-<<<<<<< HEAD
 
 features:
-=======
-::: warning Info
-  Si vous avez un retour à faire sur la traduction française, veuillez me contacter sur [Github](https://github.com/Oxyde38/APatchDocs)
-:::
->>>>>>> b6ade0e09d710c6b62c48c2d34b0c43df3b995ea
   - title: Basée sur le noyau
     details: APatch s'exécute dans l'espace noyau et permet une meilleure dissimulation que les méthodes basées dans l'espace utilisateur.
   - title: Contrôle d'accès des droits root
