@@ -51,10 +51,10 @@ Vous pouvez lancer la commande `zcat /proc/config.gz | grep -w CONFIG_KALLSYMS` 
 :::
 
 ::: danger NOTE SUR LA COMPATIBILITÉ DU NOYAU 6.6
-Le noyau 6.6 a été seulement testé sur des appareils OnePlus et Xiaomi. Pour des appareils d'autres marques, veuillez vous référez aux conditions d'usage.
+Le noyau 6.6 a été seulement testé sur des appareils OnePlus et Xiaomi. Pour des appareils d'autres marques, veuillez vous référer aux conditions réelles d'utilisation.
 :::
 
-## Patch {#how-to-patch}
+## Patching {#how-to-patch}
 
 Il y a plusieurs moyens d'installer APatch.
 
@@ -62,14 +62,14 @@ Il y a plusieurs moyens d'installer APatch.
 
 1. Téléchargez la dernière version d'APatch sur [GitHub](https://github.com/bmax121/APatch/releases).
 
-2. Appuyez sur le bouton ![Patch Button](/PButton.png) dans le coin supérieur droit, et appuyez sur `Select a boot image to patch`.
+2. Appuyez sur le bouton Patch ![Patch Button](/PButton.png) dans le coin supérieur droit, et appuyez sur `Select a boot image to patch`.
 
 3. Sélectionnez votre `boot.img`.
 
 4. Créez une SuperKey dans la carte « SuperKey ». La SuperKey doit mesurer entre **8 et 63 caractères et inclure des chiffres et des lettres, mais pas de caractères spéciaux**. Elle sera utilisée plus tard pour débloquer les privilèges root.
 
 ::: info Note sur les nouvelles versions
-À partir des nouvelles versions, APatch n'impose plus l'authentification par SuperKey dans le gestionnaire et vérifie à la place la **signature du gestionnaire**. Si votre version demande toujours une SuperKey, définissez une clé forte ; si vous mettez à jour depuis une version utilisant SuperKey, suivez les consignes de mise à jour afin d'éviter un bootloop ou une perte de l'accès root.
+À partir des nouvelles versions, APatch n'impose plus l'authentification par SuperKey dans le gestionnaire et vérifie à la place la **signature du gestionnaire**. Si votre version demande toujours une SuperKey, définissez une clé forte ; si vous mettez à jour depuis une version utilisant SuperKey, suivez les consignes du [guide de mise à jour](/fr_FR/update) afin d'éviter un bootloop ou une perte de l'accès root.
 :::
 
 ::: warning Attention
@@ -88,7 +88,7 @@ Vous pouvez aller sur le projet de [KernelPatch](https://github.com/bmax121/Kern
 
 #### Windows
 
-1. Téléchargez `kptools-msys2-win.7z` et `kpimg-android`. Extrayez-les vers le même dossier pour une utilisation pratique.
+1. Téléchargez `kptools-msys2-win.7z` et `kpimg-android`. Extrayez-les vers le même dossier pour une utilisation plus pratique.
 
 2. Exécutez cette commande :
 
@@ -96,7 +96,7 @@ Vous pouvez aller sur le projet de [KernelPatch](https://github.com/bmax121/Kern
 kptools.exe unpack boot.img
 ```
 
-Pour dépaqueter la `boot.img` et obtenir le fichier `kernel`. Renommez ce fichier `kernel` en **kernel-b** (`kernel-b` peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas supportés).
+Pour dépaqueter la `boot.img` et obtenir le fichier `kernel`. Renommez ce fichier `kernel` en **kernel-b** (`kernel-b` peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas pris en charge).
 
 Les utilisateurs de Windows peuvent patcher avec `CMD` ou `PowerShell`.
 
@@ -153,43 +153,47 @@ Vous pouvez aussi essayer le [Patching en ligne](https://kernelpatch-on-web.page
 :::
 
 ::: tip Astuce
-Vous pouvez écrire le paramètre `--help` ,ce qui fait `kptools --help`, pour obtenir tous les paramètres disponibles.
+Vous pouvez écrire le paramètre `--help` , ce qui donne `kptools --help`, pour obtenir tous les paramètres disponibles.
 :::
 
-### Commandes et commentaires de KP:
+### Commandes et commentaires de KP :
+
+_Note de traduction_
+Les commandes affichées ici ont été traduites, mais l'utilitaire d'aide du logiciel est en anglais !
+
 
 ```
 COMMAND:
-  -h, --help                       Print this message.
-  -v, --version                    Print version number. Print kpimg version if -k specified.
-  -p, --patch                      Patch or Update patch of kernel image(-i) with specified kpimg(-k) and superkey(-s).
-  -u, --unpatch                    Unpatch patched kernel image(-i).
-  -r, --reset-skey                 Reset superkey of patched image(-i).
-  -d, --dump                       Dump kallsyms infomations of kernel image(-i).
-  -f, --flag                       Dump ikconfig infomations of kernel image(-i).
-  -l, --list                       Print all patch informations of kernel image if (-i) specified.
-                                   Print extra item informations if (-M) specified.
-                                   Print KernelPatch image informations if (-k) specified.
-Unpack kernel: unpack <boot.img>
-Repack kernel: repack <boot.img>
+  -h, --help                       Affiche ce message.
+  -v, --version                    Affiche le numéro de version. Affiche la version de kpimg si -k est spécifié.
+  -p, --patch                      Patch ou Met à Jour l'image du noyau(-i) avec une kpimg (-k) et une SuperKey (-s) spécifiés.
+  -u, --unpatch                    Retire le patch de l'image du noyau patchée (-i).
+  -r, --reset-skey                 Réinitialise la superkey de l'image patchée (-i).
+  -d, --dump                       Affiche les informations kallsyms de l'image du noyau(-i).
+  -f, --flag                       Affiche les informations d'ikconfig de l'image du noyau(-i).
+  -l, --list                       Affiche toutes les informations de patch de l'image du noyau si (-i) est spécifié.
+                                   Affiche des données supplémentaires sur les objets si (-M) est spécifié.
+                                   Affiche des informations sur l'image de KernelPatch si (-k) est spécifié.
+Dépaqueter le noyau: unpack <boot.img>
+Empaqueter le noyau: repack <boot.img>
 Options:
-  -i, --image PATH                 Kernel image path.
-  -k, --kpimg PATH                 KernelPatch image path.
-  -s, --skey KEY                   Set the superkey and save it directly in the boot.img.
-  -S, --root-skey KEY              Set the root-superkey that uses hash verification, and the superkey can be changed dynamically.
-  -o, --out PATH                   Patched image path.
-  -a  --addition KEY=VALUE         Add additional information.
-  -K, --kpatch PATH                Embed kpatch executable binary into patches.
-  -M, --embed-extra-path PATH      Embed new extra item.
-  -E, --embeded-extra-name NAME    Preserve and modifiy embedded extra item.
-  -T, --extra-type TYPE            Set type of previous extra item.
-  -N, --extra-name NAME            Set name of previous extra item.
-  -V, --extra-event EVENT          Set trigger event of previous extra item.
-  -A, --extra-args ARGS            Set arguments of previous extra item.
-  -D, --extra-detach               Detach previous extra item from patches.
+  -i, --image CHEMIN                 Chemin de l'image du noyau.
+  -k, --kpimg CHEMIN               Chemin de l'image de KernelPatch.
+  -s, --skey CLÉ                Spécifie la SuperKey et la sauvegarde directement dans la boot.img.
+  -S, --root-skey CLÉ              Spécifie la root-SuperKey qui utilise la vérification par hachage, la SuperKey peut-être changée dynamiquement.
+  -o, --out CHEMIN                   Chemin de l'image patchée.
+  -a  --addition CLÉ=VALEUR         Ajoute des informations supplémentaires.
+  -K, --kpatch CHEMIN                Intègre les exécutables binaires de kpatch dans les patchs.
+  -M, --embed-extra-path CHEMIN      Intègre un nouveau chemin d'objet supplémentaire.
+  -E, --embeded-extra-name NOM    Préserve et modifie les objets supplémentaires.
+  -T, --extra-type TYPE            Spécifie le type des objets supplémentaires.
+  -N, --extra-name NOM            Spécifie le nom d'objets supplémentaires précédents.
+  -V, --extra-event ÉVÉNEMENT          Définit les événements déclencheurs des objets supplémentaires précédents.
+  -A, --extra-args ARGUMENTS            Définit les arguments des objets supplémentaires.
+  -D, --extra-detach               Détache des objets supplémentaires précédents des patchs.
 ```
 
-## Flash
+## Flashing {#flash}
 
 ### En utilisant Fastboot
 
@@ -283,5 +287,5 @@ fastboot flash boot PATH/TO/boot.img
 ```
 
 ::: warning Attention
-**N'UTILISEZ PAS** `init_boot`!
+**N'UTILISEZ PAS** `init_boot` !
 :::

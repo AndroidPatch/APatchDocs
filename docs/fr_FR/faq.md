@@ -4,7 +4,7 @@
 
 ## Qu'est-ce qu'APatch ? 
 
-::: info
+::: info Information
 [Ceci](/fr_FR/what-is-apatch) formera une introduction plus complète à APatch.
 :::
 
@@ -30,7 +30,7 @@ KPM est un module qui s'exécute dans l'espace noyau, ce qui permet d'exécuter 
 
 De plus, le KPM est en capacité d'exécuter `inline-hook` et `syscall-table-hook` dans l'espace noyau.
 
-Pour plus d'informations, voir [comment écrire un KPM](https://github.com/bmax121/KernelPatch/blob/main/doc/zh-CN/module.md).
+Pour plus d'informations, voir [comment écrire un KPM](https://github.com/bmax121/KernelPatch/blob/main/doc/en/module.md) (en anglais).
 
 ## Quelle est la relation entre KernelPatch et APatch ?
 
@@ -43,8 +43,8 @@ Vous pouvez seulement installer KernelPatch, mais ça ne vous permettra pas d'ut
 ## Qu'est-ce que SuperKey ?
 
 KernelPatch ajoute un nouvel appel système (syscall) pour fournir toutes les ressources dont les applications et les programmes ont besoin dans l'espace utilisateur, et cet appel système est connu sous le nom de **SuperCall**. 
-Quand une application ou un programme essaye d'invoquer **SuperCall**, un identifiant appelé **SuperKey** doit être renseigné. L'invocation de **SuperCall** ne sera réussie que si **SuperKey** est valide. Si elle est
-invalide, le programme appelant ne sera pas affecté.
+
+Quand une application ou un programme essaye d'invoquer **SuperCall**, un identifiant appelé **SuperKey** doit être renseigné. L'invocation de **SuperCall** ne sera réussie que si **SuperKey** est valide. Si elle est invalide, le programme appelant ne sera pas affecté.
 
 ## Comment APatch gère-t-il SELinux ?
 
@@ -68,8 +68,8 @@ Retirez les privilèges root du Shell dans la page Superutilisateur.
 
 Notes spéciales à propos du build CI après la version 10977.
 
-::: info Info
-Nous avons déjà pris en compte ce problème.
+::: info Information
+Nous avons déjà pris en compte ce problème : [Divers](/fr_FR/update#miscellaneous).
 :::
 
 APatch a supprimé le support de `module.img` à partir du commit [b843480](https://github.com/bmax121/APatch/commit/b843480c4f56b6190add41366e3eb7148ebc9b87). Par conséquent, tous les APModules installés dans les versions précédentes seront **COMPLÈTEMENT PERDUS** après avoir mis à jour vers la version `10977` ou ultérieure.
@@ -89,7 +89,7 @@ Mais, APatch peut avoir un support pour Zygisk sans implémentation directe, par
 
 Voici 2 solutions pour faire tourner LSPosed sur APatch:
 
-1. Se référer à [Zygisk support?](#zygisk-support) pour ajouter Zygisk.
+1. Se référer à [Prise en charge de Zygisk ?](#zygisk-support) pour ajouter Zygisk.
 2. Si vous avez seulement besoin de LSPosed sans les autres fonctionnalités de Zygisk, vous pouvez essayer [Zloader](https://github.com/Mufanc/z-loader) [for LSPosed](https://t.me/mufanc_chan/28).
 
 ::: warning Attention
@@ -110,7 +110,7 @@ Nous ne pouvons pas supporter Shamiko car il est propriétaire.
 **Tout problème causé par Shamiko ne sera pas traité par les développeurs d'APatch. Son utilisation est sous votre responsabilité.**
 :::
 
-## Zygisk support? {#zygisk-support}
+## Prise en charge de Zygisk ? {#zygisk-support}
 
 Comme KernelSU, APatch n'a pas Zygisk d'inclus.
 
@@ -127,11 +127,11 @@ Grâce aux efforts de la communauté, plusieurs APM ou modules Magisk sont compa
 Vous pouvez choisir une des implémentations ci-dessus ou utiliser la vôtre.
 
 ::: warning Attention
-Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité,la fonctionnalité , la stabilité , ou tout autre élément relié à Zygisk. 
+Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité, le fonctionnement, la stabilité, ou tout autre élément relié à Zygisk.
 
 Si vous rencontrez des problèmes avec une implémentation de Zygisk, **NE NOUS REMONTEZ PAS**  votre bug directement, dites-le aux développeurs de votre implémentation d'abord.
 :::
 
-## Le détecteur de rooting rencontre des problèmes
+## Le détecteur de root rencontre des problèmes
 
 Si vos logiciels fonctionnent correctement, ne vous inquiétez pas trop à propos de cela.

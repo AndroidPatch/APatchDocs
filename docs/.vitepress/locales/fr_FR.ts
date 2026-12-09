@@ -33,6 +33,12 @@ function sidebarGuide() {
           { text: "Qu'est-ce qu'APatch ?", link: '/fr_FR/what-is-apatch' },
           { text: 'Alerte de sécurité', link: '/fr_FR/warn' },
           { text: 'Installation', link: '/fr_FR/install' },
+          { text: 'Mise à jour', link: '/fr_FR/update' },
+          { text: "Sortir d'une boucle de démarrage", link: '/fr_FR/rescue-bootloop' },
+          { text: "Guide de développement pour les AndroidPatch Modules", link: '/fr_FR/apm-guide' },
+          { text: 'Métamodules', link: '/fr_FR/meta-module' },
+          { text: "Guide d'utilisation pour les KernelPatch Modules", link: '/fr_FR/kpm-usage-guide' },
+          { text: 'Assistance et support', link: '/fr_FR/support' },
           { text: 'FAQ', link: '/fr_FR/faq' },
         ]
     }
