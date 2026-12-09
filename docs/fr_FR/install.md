@@ -50,8 +50,8 @@ Vous pouvez lancer la commande `zcat /proc/config.gz | grep -w CONFIG_KALLSYMS` 
 **Supporte uniquement les noyaux d'Android 3.18 à 6.12.**
 :::
 
-::: warning NOTE SUR LA COMPATIBILITÉ DU NOYAU 6.6
-Le noyau 6.6 a été seulement testé sur des appareils OnePlus et Xiaomi. Pour des appareils d'autres marques, veuillez vous référez aux conditions réelles d'utilisation.
+::: danger NOTE SUR LA COMPATIBILITÉ DU NOYAU 6.6
+Le noyau 6.6 a été seulement testé sur des appareils OnePlus et Xiaomi. Pour des appareils d'autres marques, veuillez vous référer aux conditions réelles d'utilisation.
 :::
 
 ## Patching {#how-to-patch}
@@ -189,7 +189,7 @@ Options:
   -D, --extra-detach               Détache des objets supplémentaires précédents des patchs.
 ```
 
-## Flashing
+## Flashing {#flash}
 
 ### En utilisant Fastboot
 

@@ -26,7 +26,7 @@ features:
   - title: Contrôle d'accès des droits root
     details: Seulement les applications autorisées auront la permission de voir ou d'utiliser su, toutes les autres applications ne seront pas affectées.
   - title: APModule
-    details: Modules semblable à Magisk pris en charge
+    details: Modules semblables à Magisk pris en charge
   - title: KPModule
     details: Un support pour modules qui vous permettra d'injecter du code dans le noyau (kernel) (Fournit les fonctions du noyau inline-hook et syscall-table-hook).
 ---

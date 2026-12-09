@@ -23,7 +23,7 @@ Le processus de mise à jour OTA d'APatch fonctionne de la même manière que ce
 :::
 
 1. Téléchargez et commencez l'installation de la mise à jour OTA avec le logiciel de votre ROM.
-,
+
 2. Après que l'installation OTA soit complétée (quand il vous sera demandé de redémarrer), ouvrez le gestionnaire d'APatch et appuyez sur le bouton dans le coin supérieur droit ![Patch Button](/PButton.png)
 
 3. Sélectionnez `Installer à l'emplacement inactif (Après OTA)`
