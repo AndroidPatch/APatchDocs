@@ -1,8 +1,4 @@
-::: warning Info
-  Si vous avez un retour à faire sur la traduction française, veuillez me contacter sur [Github](https://github.com/Oxyde38)
-:::
-
-# Qu'est ce qu'APatch ?
+# Qu'est-ce qu'APatch ?
 
 APatch est une solution de rooting basée sur le noyau pour les appareils Android, qui fonctionne dans l'espace noyau et accordera des droits root aux applications s'exécutant dans l'espace utilisateur, directement depuis l'espace noyau.
 

@@ -35,12 +35,12 @@ La fonctionnalité de mise à jour OTA est actuellement instable et peut causer 
 ::: info  FAITES ATTENTION
 Si vous utilisez MIUI ou Xiaomi HyperOS, prenez garde aux points suivants:
 
-À la différence de Magisk ou KernelSU, APatch ne sauvegarde pas la `boot.img` d'origine quand il patch. Si vous n'avez pas restauré manuellement la `boot.img` d'origine avant une mise à jour du système, la vérification va échouer, et vous serez forcé d'utiliser une ROM complète afin de finaliser le processus de mise à jour.
+À la différence de Magisk ou KernelSU, APatch ne sauvegarde pas la `boot.img` d'origine quand il patche. Si vous n'avez pas restauré manuellement la `boot.img` d'origine avant une mise à jour du système, la vérification va échouer, et vous serez forcé d'utiliser une ROM complète afin de finaliser le processus de mise à jour.
 
-Si vous utilisez MIUI ou Xiaomi HyperOS (en particulier l'édition Dev), nous vous recommandons de restorer la `boot.img` manuellement avant une mise à jour du système.
+Si vous utilisez MIUI ou Xiaomi HyperOS (en particulier l'édition Dev), nous vous recommandons de restaurer la `boot.img` manuellement avant une mise à jour du système.
 :::
 
-## Divers
+## Divers {#miscellaneous}
 
 Le contenu qui a été décrit dans ce document est basé sur la dernière version du gestionnaire d'APatch. Si vous ne pouvez pas trouver les boutons mentionnés dans ce document, ![Patch Button](/PButton.png) cela signifie que votre version du gestionnaire d'APatch est trop vieille.
 
