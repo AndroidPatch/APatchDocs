@@ -12,26 +12,23 @@ Un KernelPatch Modules (KPM) est un type de module qui permet d'exécuter du cod
 
 ## Comment utiliser les KPM?
 
-Il existe 3 moyens d'utiliser un KPM: Intégrer, Charger, et Installer.
-
-__Note de traduction__
-__Il semblerait que la documentation ne soit pas à jour, car mon appareil présente cette fonctionnalité sous la version d'APatch 11282.__
+Il existe 3 moyens d'utiliser un KPM : Intégrer, Charger, et Installer.
 
 ::: tip À PROPOS "D'INSTALLER"
-À l'heure actuelle, APatch n'a pas implémenté la fonction "Installer" pour les KPMs, and vous pouvez seulement utiliser des KPMs via "Intégrer" or "Charger". Les développeurs de KernelPatch et d'APatch sont en train de travailler rapidement pour implémenter la fonction "Installer". Soyez patients.
+À l'heure actuelle, APatch n'a pas implémenté la fonction "Installer" pour les KPMs, et vous pouvez seulement utiliser des KPMs via "Intégrer" ou "Charger". Les développeurs de KernelPatch et d'APatch sont en train de travailler rapidement pour implémenter la fonction "Installer". Soyez patients.
 :::
 
 ### Intégrer
 
-`Intégrer` est une fonctionnalité qui intègre les KPMs directement dans le `noyau`. Les KPMs installés avec cette méthode seront fusionnés avec le `noyau` dans la `boot.img`, et sera chargé à la phase du démarrage `pre-kernel-init`.
+`Intégrer` est une fonctionnalité qui intègre les KPMs directement dans le `kernel`. Les KPMs installés avec cette méthode seront fusionnés avec le `kernel` patché dans la `boot.img`, et seront chargés à la phase du démarrage `pre-kernel-init`.
 
-L'intégration de KPMs peut être effectuée après le premier patch de la `boot.img` et après l'installation d'APatch.
+L'intégration de KPMs peut être effectuée lors du premier patch de la `boot.img` et après l'installation d'APatch.
 
 #### Intégrer des KPMs lors du premier patch {#embed-kpms-at-first-patching}
 
-1. [Patch](/install#how-to-patch) votre `boot.img` en suivant le guide du [Patch automatique](/install#automatically-patching) Après avoir complété l'étape 4, **NE POURSUIVEZ PAS**  jusqu'à la prochaine étape tout de suite.
+1. [Patchez](/fr_FR/install#how-to-patch) votre `boot.img` en suivant le guide du [Patch automatique](/fr_FR/install#automatically-patching). Après avoir complété l'étape 4, **NE POURSUIVEZ PAS** jusqu'à la prochaine étape tout de suite.
 
-2. Appuyez sur le bouton "Intégrer un KPM" and sélectionnez le KPM que vous souhaitez intégrer (Les fichiers kpm ont l'extension `.kpm`).
+2. Appuyez sur le bouton "Intégrer un KPM" et sélectionnez le KPM que vous souhaitez intégrer (Les fichiers kpm ont l'extension `.kpm`).
 
 3. Vérifiez que le KPM est bien celui que vous souhaitez intégrer.
 
@@ -39,7 +36,7 @@ L'intégration de KPMs peut être effectuée après le premier patch de la `boot
 
 #### Intégrer des KPMs après l'installation d'APatch
 
-Après avoir installé APatch, le moyen d'intégrer des KPMs est similaire à l'installation d'APMs. Vous pouvez appuyez sur le bouton dans le coin inférieur droit and choisir "Intégrer un KPM". Les étapes restantes cna be referred to dans [Intégrer des KPM pour le premier patch](/kpm-usage-guide#embed-kpms-at-first-patching).
+Après avoir installé APatch, le moyen d'intégrer des KPMs est similaire à l'installation d'APMs. Vous pouvez appuyer sur le bouton dans le coin inférieur droit et choisir "Intégrer un KPM". Les étapes restantes peuvent être consultées dans [Intégrer des KPMs lors du premier patch](/fr_FR/kpm-usage-guide#embed-kpms-at-first-patching).
 
 ### Charger
 
@@ -49,11 +46,8 @@ La manière de charger des KPMs est semblable à l'installation d'APMs, la seule
 
 ### Installer
 
-__Note de traduction__
-__Il semblerait que la documentation ne soit pas à jour, car mon appareil présente cette fonctionnalité sous la version d'APatch 11282.__
-
 ::: tip ATTENTION
 KernelPatch et APatch n'ont pas encore implémenté la fonction "Installer" pour les KPMs. Toutes les descriptions ci-dessous sont spéculatives et décrivent le comportement attendu d'une option "Installer" pour KPMs.
 :::
 
-`Installer` est une fonction qui vous permettra d'installer des KPMs de façon similaire à des fichiers de module APM, dans des dossiers tels que `/data/adb/kpmodules` ou tout autre dossier similaire. Les KPMs installés de cette manière peuvent être chargés lors d'évenements spéciaux.
+`Installer` est une fonction qui vous permettra d'installer des KPMs de façon similaire à des fichiers de module APM, dans des dossiers tels que `/data/adb/kpmodules` ou tout autre dossier similaire. Les KPMs installés de cette manière peuvent être chargés lors d'événements spéciaux.

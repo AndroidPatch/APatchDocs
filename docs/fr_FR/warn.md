@@ -9,7 +9,7 @@ Utilisez des clés fortes et protégez-les de toute divulgation afin de conserve
 :::
 
 ::: warning Attention
-Des clés faibles ou compromises (ou des gestionnaires tiers resignés) peuvent entraîner un accès non autorisé de votre appareil.
+Des clés faibles ou compromises (ou des gestionnaires tiers resignés) peuvent entraîner un accès non autorisé à votre appareil.
 :::
 
 ::: danger Danger

@@ -20,7 +20,7 @@ L'exécution du mécanisme des modules d'APatch est quasiment la même que celle
 ::: warning NOTE DE MISE À JOUR
 À partir de la nouvelle version, APatch ne force plus l'authentification par la SuperKey. À la place, il vérifie la **signature du gestionnaire**.
 
-Si vous vous mettez à jour d'une version basée sur SuperKey, vous **devriez** d'abord mettre à jour vers [ce build de transition](https://github.com/bmax121/APatch/actions/runs/24625900590) avant de mettre à jour vers la dernière version. ne pas le faire peut résulter en un redémarrage en boucle ou une perte de l'accès root.
+Si vous vous mettez à jour depuis une version basée sur SuperKey, vous **devez** d'abord mettre à jour vers [ce build de transition](https://github.com/bmax121/APatch/actions/runs/24625900590) (connexion à GitHub requise ; si expiré, consultez les [Releases d'APatch](https://github.com/bmax121/APatch/releases) et le [guide de mise à jour](/fr_FR/update)) avant de mettre à jour vers la dernière version. Ne pas le faire peut résulter en un redémarrage en boucle ou une perte de l'accès root.
 :::
 
 [[toc]]
@@ -28,21 +28,21 @@ Si vous vous mettez à jour d'une version basée sur SuperKey, vous **devriez** 
 ## BusyBox
 
 APatch embarque un binaire de BusyBox complet en fonctionnalités (avec support complet de SELinux). L'exécutable est situé à `/data/adb/ap/bin/busybox`.
-Le BusyBox d'APatch supporte le "Mode automatique du Shell ASH" activable à l'exécution (runtime toggle-able).
-Ce que ce Mode Automatique veut dire, c'est que quand vous exécutez le shell de `ash` , chaque commande sans exception utilisera l'applet de BusyBox, qu'importe ce qui est défini dans `PATH`.
+Le BusyBox d'APatch supporte le "Mode autonome du Shell ASH" activable à l'exécution (runtime toggle-able).
+Ce que ce Mode Autonome veut dire, c'est que quand vous exécutez le shell de `ash` , chaque commande sans exception utilisera l'applet de BusyBox, qu'importe ce qui est défini dans `PATH`.
 
 Par exemple, des commandes comme `ls`, `rm`, `chmod` **n'utiliseront PAS** ce qui se trouve dans `PATH` (pour le cas d'Android ce sera par défaut `/system/bin/ls`, `/system/bin/rm` et `/system/bin/chmod` respectivement), mais elles vont directement appeler les applets internes de BusyBox.
 Ce qui assure que le script s'exécute toujours dans un environnement prévisible avec la suite de commande complète, qu'importe la version d'Android sur laquelle il tourne.
 Pour forcer une commande à ne pas utiliser BusyBox, vous devrez l'appeler par son chemin complet.
 
-Tous les scripts shell sans exception s'exécutant dans le contexte d'APatch seront exécutés par le shell `ash` de BusyBox avec le Mode Automatique activé. Ce qui importera pour les développeurs tiers, ce que ça incluera tous les scripts d'installation et de démarrage.
+Tous les scripts shell sans exception s'exécutant dans le contexte d'APatch seront exécutés par le shell `ash` de BusyBox avec le Mode Autonome activé. Ce qui importera pour les développeurs tiers, c'est que ça inclura tous les scripts d'installation et de démarrage.
 
-Pour celles et ceux qui veulent utiliser ce Mode Automatique en dehors d'APatch, il y a 2 moyens de l'activer:
+Pour celles et ceux qui veulent utiliser ce Mode Autonome en dehors d'APatch, il y a 2 moyens de l'activer:
 
 1. Définir la variable d'environnement `ASH_STANDALONE` à `1`.<br>Exemple : `ASH_STANDALONE=1 /data/adb/ap/bin/busybox sh <script>`
 2. Activer avec les arguments de la ligne de commande :`/data/adb/ap/bin/busybox sh -o standalone <script>`
 
-Pour s'assurer que toutes les sessions suivantes de `sh` soient aussi exécutées en Mode Automatique, la 1ère méthode est préconisée (et c'est celle qu'APatch et son gestionnaire utilisent en interne) car les variables d'environnements sont héritées par les processus enfants (child process).
+Pour s'assurer que toutes les sessions suivantes de `sh` soient aussi exécutées en Mode Autonome, la 1ère méthode est préconisée (et c'est celle qu'APatch et son gestionnaire utilisent en interne) car les variables d'environnements sont héritées par les processus enfants (child process).
 
 ::: tip DIFFÉRENCES PAR RAPPORT À KERNELSU
 L'emplacement de BusyBox a été changé de `/data/adb/ksu/bin/busybox` à `/data/adb/ap/bin/busybox`.
@@ -74,10 +74,10 @@ Un module d'APatch est un dossier placé dans `/data/adb/modules` avec la struct
 │   │   ├── ...
 │   │   └── ...
 │   │
-│   │      *** Indicateur de Status ***
+│   │      *** Indicateurs de statut ***
 │   │
 │   ├── skip_mount          <--- S'il existe, le dossier `/system` du module ne sera pas monté
-│   ├── disable             <--- S'il existe, le module ne sera pas monté
+│   ├── disable             <--- S'il existe, le module sera désactivé
 │   ├── remove              <--- S'il existe, le module sera supprimé au prochain redémarrage
 │   │
 │   │      *** Fichiers optionnels ***
@@ -91,7 +91,7 @@ Un module d'APatch est un dossier placé dans `/data/adb/modules` avec la struct
 │   ├── system.prop         <--- Les propriétés indiquées dans ce fichier seront chargés comme des propriétés du système par resetprop
 │   ├── sepolicy.rule       <--- Des règles sepolicy personnalisées
 │   │
-│   │      *** Sont générés automatiquement, NE LES CRÉÉZ/MODIFIEZ PAS***
+│   │      *** Sont générés automatiquement, NE LES CRÉEZ/MODIFIEZ PAS ***
 │   │
 │   ├── vendor              <--- Un lien symbolique vers $MODID/system/vendor
 │   ├── product             <--- Un lien symbolique vers $MODID/system/product
@@ -111,7 +111,7 @@ Un module d'APatch est un dossier placé dans `/data/adb/modules` avec la struct
 
 ::: tip DIFFÉRENCES PAR RAPPORT À MAGISK
 APatch n'a pas Zygisk d'inclus, donc il n'y a pas de contenu qui y est relié dans le module.
-Cependant, vous pouvez suivre [Prise en charge de Zygisk ?](/faq#zygisk-support) pour prendre en charge les modules utilisant Zygisk. Dans ce cas, le contenu du module Zygisk est le même que dans Magisk.
+Cependant, vous pouvez suivre [Prise en charge de Zygisk ?](/fr_FR/faq#zygisk-support) pour prendre en charge les modules utilisant Zygisk. Dans ce cas, le contenu du module Zygisk est le même que dans Magisk.
 :::
 
 ### module.prop
@@ -138,10 +138,10 @@ description=<string>
 
 Les différences entre `post-fs-data.sh`, `post-mount.sh`, `service.sh` et `boot-completed.sh` sont décrites dans [Scripts de démarrage](#boot-scripts). Pour la plupart des développeurs de modules, `service.sh` sera suffisant si vous avez juste besoin d'un script de démarrage, si vous avez besoin d'exécuter un script après boot-completed, veuillez utiliser `boot-completed.sh`. Si vous avez besoin de faire un truc après avoir monté OverlayFS, veuillez utiliser `post-mount.sh`
 
-Dans tous les scripts de votre module, veuillez utiliser `MODDIR=${0%/*}` afin d'obtenir le chemin du répertoire racine de votre module; **N'inscirvez pas** dans le marbre les chemins dans vos scripts.
+Dans tous les scripts de votre module, veuillez utiliser `MODDIR=${0%/*}` afin d'obtenir le chemin du répertoire racine de votre module; **N'inscrivez pas** dans le marbre les chemins dans vos scripts.
 
 ::: tip DIFFÉRENCES PAR RAPPORT À MAGISK ET KERNELSU
-Vous pouvez savoir si le script est en train de tourner grâce à la variable d'environnement `APATCH`. S'il est exécute dans APatch, cette valeur sera définie à `true`.
+Vous pouvez savoir si le script est en train de tourner grâce à la variable d'environnement `APATCH`. S'il est exécuté dans APatch, cette valeur sera définie à `true`.
 :::
 
 ### Le répertoire `system`  {#system-directories}
@@ -165,7 +165,7 @@ REMOVE="
 
 La liste ci-dessus exécute : `mknod $MODPATH/system/app/YouTube c 0 0` et `mknod $MODPATH/system/app/Bloatware c 0 0`, `/system/app/YouTube` et `/system/app/Bloatware` ils seront retirés après que le module prenne effet.
 
-Si vous souhaitez remplacer un répertoire dans le système, vous devez créez un répertoire avec le même chemin dans le dossier du module, et définir l'attribut `setfattr -n trusted.overlay.opaque -v y <TARGET>` pour ce dossier. De cette manière, le système OverlayFS remplacera automatiquement le répertoire dans le système (sans changer la partition /system).
+Si vous souhaitez remplacer un répertoire dans le système, vous devez créer un répertoire avec le même chemin dans le dossier du module, et définir l'attribut `setfattr -n trusted.overlay.opaque -v y <TARGET>` pour ce dossier. De cette manière, le système OverlayFS remplacera automatiquement le répertoire dans le système (sans changer la partition /system).
 
 Vous pouvez déclarer une variable nommée `REPLACE` dans votre fichier `customize.sh`, qui inclut une liste de répertoires à remplacer, et APatch va effectuer les opérations correspondantes dans le dossier de votre module. Par exemple :
 
@@ -216,7 +216,7 @@ Si vous avez besoin de personnaliser le processus d'installation du module, vous
 
 Si vous souhaitez personnaliser entièrement le processus d'installation, déclarez `SKIPUNZIP=1` dans `customize.sh` pour passer toutes les étapes d'installation prédéfinies. Ce faisant, votre `customize.sh` sera chargé d'installer tout tout seul.
 
-Le script `customize.sh` tourne dans le shell `ash` du BusyBox d'APatch avec le mode Automatique activé. Les variables et fonctions disponibles sont indiquées ci-dessous :
+Le script `customize.sh` tourne dans le shell `ash` du BusyBox d'APatch avec le Mode Autonome activé. Les variables et fonctions disponibles sont indiquées ci-dessous :
 
 #### Variables {#variables}
 
@@ -261,15 +261,15 @@ set_perm <target> <owner> <group> <permission> [context]
 
 set_perm_recursive <directory> <owner> <group> <dirpermission> <filepermission> [context]
     si [context] n'est pas défini, la valeur par défaut sera "u:object_r:system_file:s0"
-    pour tous les fichiers dans <directory>, elle appelera:
+    pour tous les fichiers dans <directory>, elle appellera:
        set_perm file owner group filepermission context
-    pour tous les répertoires dans <directory> (y compris lui-même), elle appelera:
+    pour tous les répertoires dans <directory> (y compris lui-même), elle appellera:
        set_perm dir owner group dirpermission context
 ```
 
 ## Scripts de démarrage {#boot-scripts}
 
-Sur APatch, les scripts sont répartis en 2 types, en fonction de la phase ou ils sont executés : la phase post-fs-data et la phase late_start service.
+Sur APatch, les scripts sont répartis en 2 types, en fonction de la phase où ils sont exécutés : la phase post-fs-data et la phase late_start service.
 
 - Le mode post-fs-data
 
@@ -297,7 +297,7 @@ Sur APatch, les scripts de démarrage sont répartis en 2 catégories en fonctio
   - Exécutés uniquement si le module est activé.
   - `post-fs-data.sh` s'exécute dans le mode post-fs-data, `post-mount.sh` se lance dans le mode post-mount, et `service.sh` s'exécutent dans le mode late_start service, et `boot-completed` s'exécute dans le mode service après que le démarrage d'Android soit complété.
 
-Tous les scripts de modules se lancent dans le shell du BusyBox d'APatch `ash` avec le Mode Automatique activé.
+Tous les scripts de modules se lancent dans le shell du BusyBox d'APatch `ash` avec le Mode Autonome activé.
 
 ## Prise en charge des modules Lua {#lua-modules}
 
@@ -367,7 +367,7 @@ Les fonctions globales suivantes sont injectées dans tous les modules Lua à l'
 | `setConfig(filename, content)` | Sauvegarde du texte à `/data/adb/config/<filename>` |
 | `getConfig(filename)` | Lit du texte à `/data/adb/config/<filename>`; retourne une chaîne de caractère vide si le fichier n'existe pas |
 
-### Native Library Support {#lua-native}
+### Prise en charge des bibliothèques natives {#lua-native}
 
 Les bibliothèques natives `.so` placées dans le dossier du module peuvent être chargées avec `require()`. Le dossier du module est automatiquement ajouté au début du `package.cpath` de Lua, ce qui fait qu'une bibliothèque comme `libmagic_mount.so` peut être chargée comme ceci :
 

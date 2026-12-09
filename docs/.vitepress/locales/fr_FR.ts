@@ -40,7 +40,6 @@ function sidebarGuide() {
           { text: "Guide d'utilisation pour les KernelPatch Modules", link: '/fr_FR/kpm-usage-guide' },
           { text: 'Assistance et support', link: '/fr_FR/support' },
           { text: 'FAQ', link: '/fr_FR/faq' },
-
         ]
     }
   ]

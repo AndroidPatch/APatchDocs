@@ -14,10 +14,10 @@ Ceci peut seulement vous aider **quand l'appareil ne peut pas démarrer à cause
 
 - Appuyez sur le bouton Volume Bas
 
-Après **avoir maintenu le bouton d'alimentation jusqu'à que l'écran s'allume, appuyez en continu jusqu'à que le premier écran s'affiche**. De cette façon, le mode sans échec intégré dans APatch sera activé et tous les modules seront désactivés.
+Après **avoir maintenu le bouton d'alimentation jusqu'à ce que l'écran s'allume, appuyez en continu jusqu'à ce que le premier écran s'affiche**. De cette façon, le mode sans échec intégré dans APatch sera activé et tous les modules seront désactivés.
 
 ::: info Information
-APatch a un large éventail de détection . Même si la phase `post-fs` a été exécutée, APatch va annuler tous les changements effectués durant cette phase si un signal en provenance du Mode Sans Échec est détecté.
+APatch a un large éventail de détection pour les boutons de volume. Même si la phase `post-fs` a été exécutée, APatch va annuler tous les changements effectués durant cette phase si un signal en provenance du Mode Sans Échec est détecté.
 
 En d'autres termes, la vérification s'opèrera avant `sys.boot_completed=1`.
 :::

@@ -12,7 +12,7 @@ Supporte KPModule (KPM), qui permet d'injecter du code dans le noyau (fournit le
 
 APatch dépend de KernelPatch.
 
-L'interface utilisateur d'APatch et le code source d'APModule ont été tiré et modifié de KernelSU.
+L'interface utilisateur d'APatch et le code source d'APModule ont été dérivés et modifiés de KernelSU.
 
 ## Comment utiliser APatch ?
 
@@ -20,11 +20,13 @@ Référez-vous à la page d'[Installation](/fr_FR/install)
 
 ## Comment patcher ?
 
-Référez vous à la section [Patch](/fr_FR/install#how-to-patch) de la page d'installation.
+Référez-vous à la section [Patch](/fr_FR/install#how-to-patch) de la page d'installation.
 
 ## Licence
-**Note de traduction**
-__La licence ci-dessous n'a pas été traduite afin de conserver sa valeur juridique, vous pouvez aller voir une traduction non officielle [ici](https://www.fsffrance.org/gpl/gpl-fr.fr.html)__ 
+
+::: info Note de traduction
+__La licence ci-dessous n'a pas été traduite afin de conserver sa valeur juridique, vous pouvez aller voir une traduction non officielle [ici](https://www.fsffrance.org/gpl/gpl-fr.fr.html)__
+:::
 ```
 Copyright (C) 2023 - Present bmax121 and APatch Developers
 

@@ -89,7 +89,7 @@ Mais, APatch peut avoir un support pour Zygisk sans implémentation directe, par
 
 Voici 2 solutions pour faire tourner LSPosed sur APatch:
 
-1. Se référer à [Zygisk support?](#zygisk-support) pour ajouter Zygisk.
+1. Se référer à [Prise en charge de Zygisk ?](#zygisk-support) pour ajouter Zygisk.
 2. Si vous avez seulement besoin de LSPosed sans les autres fonctionnalités de Zygisk, vous pouvez essayer [Zloader](https://github.com/Mufanc/z-loader) [for LSPosed](https://t.me/mufanc_chan/28).
 
 ::: warning Attention
@@ -127,7 +127,7 @@ Grâce aux efforts de la communauté, plusieurs APM ou modules Magisk sont compa
 Vous pouvez choisir une des implémentations ci-dessus ou utiliser la vôtre.
 
 ::: warning Attention
-Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité, le fonctionnement , la stabilité, ou tout autre élément relié à Zygisk. 
+Comme dit plus haut, APatch **N'A PAS** un support Zygisk par défaut, nous ne **POUVONS PAS** et ne **FERONS PAS** garantir la disponibilité, le fonctionnement, la stabilité, ou tout autre élément relié à Zygisk.
 
 Si vous rencontrez des problèmes avec une implémentation de Zygisk, **NE NOUS REMONTEZ PAS**  votre bug directement, dites-le aux développeurs de votre implémentation d'abord.
 :::

@@ -33,14 +33,14 @@ CONFIG_KALLSYMS_ALL=y
 ou:
 ```txt
 CONFIG_KALLSYMS=y
-CONFIG_KALLSYMS_ALL=n (Initial support)
+CONFIG_KALLSYMS_ALL=n (Support initial)
 ```
 ou:
 ```txt
 CONFIG_KALLSYMS=y
 ```
 
-::: tip
+::: tip Astuce
 Vous pouvez lancer la commande `zcat /proc/config.gz | grep -w CONFIG_KALLSYMS` dans le terminal pour vous assurer que le noyau supporte le patch (droits root requis).
 :::
 
@@ -64,12 +64,16 @@ Il y a plusieurs moyens d'installer APatch.
 
 2. Appuyez sur le bouton Patch ![Patch Button](/PButton.png) dans le coin supérieur droit, et appuyez sur `Select a boot image to patch`.
 
-3. Séléctionnez votre `boot.img`.
+3. Sélectionnez votre `boot.img`.
 
-4. Créez une SuperKey et une SuperKey Card. La SuperKey devrait mesurer entre **8 et 63 caractères et inclure des chiffres et des lettres, mais pas de caractères spéciaux**. Elle sera utilisée plus tard pour débloquer les privilèges root.
+4. Créez une SuperKey dans la carte « SuperKey ». La SuperKey doit mesurer entre **8 et 63 caractères et inclure des chiffres et des lettres, mais pas de caractères spéciaux**. Elle sera utilisée plus tard pour débloquer les privilèges root.
+
+::: info Note sur les nouvelles versions
+À partir des nouvelles versions, APatch n'impose plus l'authentification par SuperKey dans le gestionnaire et vérifie à la place la **signature du gestionnaire**. Si votre version demande toujours une SuperKey, définissez une clé forte ; si vous mettez à jour depuis une version utilisant SuperKey, suivez les consignes du [guide de mise à jour](/fr_FR/update) afin d'éviter un bootloop ou une perte de l'accès root.
+:::
 
 ::: warning Attention
-Il est absolument interdit de créer des clés faibles comme `12345678`. Les dernières versions d'APatch [requerront l'utilisation de clés sécurisées](/fr_FR/warn).
+Il est absolument interdit de créer des clés faibles comme `12345678`. Les versions utilisant SuperKey [requièrent l'utilisation de clés sécurisées](/fr_FR/warn).
 :::
 
 5. Appuyez sur Start et attendez 1 minute. Après que le patch ait été complété avec succès, le chemin de la `boot.img` patchée sera affiché. Par exemple: `/storage/emulated/0/Download/apatch_version_version_randomletter.img`.
@@ -92,20 +96,20 @@ Vous pouvez aller sur le projet de [KernelPatch](https://github.com/bmax121/Kern
 kptools.exe unpack boot.img
 ```
 
-Pour dépaqueter la `boot.img` et obtenir le fichier du noyau. Renommez ce noyau **noyau-b**. (noyau-b peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas pris en charge).
+Pour dépaqueter la `boot.img` et obtenir le fichier `kernel`. Renommez ce fichier `kernel` en **kernel-b** (`kernel-b` peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas pris en charge).
 
 Les utilisateurs de Windows peuvent patcher avec `CMD` ou `PowerShell`.
 
 Lancez cette commande pour patcher :
 
 ```cmd
-kptools.exe -p --image noyau-b --skey "YourKey" --kpimg kpimg-android --out noyau
+kptools.exe -p --image kernel-b --skey "YourKey" --kpimg kpimg-android --out kernel
 ```
 
 Alternativement, il est recommandé d'utiliser `WSL` avec `Linux` pour patcher :
 
 ```cmd
-./kptools-linux -p --image noyau-b --skey "VotreClé" --kpimg kpimg-android --out noyau
+./kptools-linux -p --image kernel-b --skey "YourKey" --kpimg kpimg-android --out kernel
 ```
 
 Si aucune erreur n'a été signalée durant le patching, exécutez la commande suivante :
@@ -128,12 +132,12 @@ Pour empaqueter et générer l'image. La `new-boot.img` générée est l'image p
 ./kptools-linux unpack boot.img
 ```
 
-Pour dépaqueter la `boot.img` et obtenir le fichier du noyau. Renommez ce noyau **noyau-b**. (noyau-b peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas supportés).
+Pour dépaqueter la `boot.img` et obtenir le fichier `kernel`. Renommez ce fichier `kernel` en **kernel-b** (`kernel-b` peut être n'importe quel noyau tiers, mais ceux-ci sont fournis sans aucune garantie et ne seront pas supportés).
 
 Lancez cette commande pour patcher :
 
 ```sh
-./kptools-linux -p --image noyau-b --skey "VotreClé" --kpimg kpimg-android --out noyau
+./kptools-linux -p --image kernel-b --skey "YourKey" --kpimg kpimg-android --out kernel
 ```
 
 Si aucune erreur n'a été signalée durant le patching, exécutez la commande suivante :
@@ -195,7 +199,6 @@ Options:
 
 ::: info Info
 Les commandes de fastboot sont pratiques, stables, et faciles à réparer en cas d'erreur. Nous recommandons fortement d'utiliser cette méthode pour le flash.
-
 :::
 
 Connectez votre appareil avec `ADB` et exécutez la commande suivante pour entrer dans le mode fastboot :
@@ -254,7 +257,7 @@ Si vous avez besoin de personnaliser la SuperKey, allez sur le gestionnaire d'AP
 
 ### Désinstallation automatique
 
-::: warning Attention 
+::: warning Attention
 La désinstallation automatique a été introduite dans la version `10888`, et les versions plus anciennes d'APatch **NE SUPPORTERONT PAS** cette méthode.
 :::
 
@@ -270,6 +273,7 @@ APatch-10888-release-uninstall.zip
 ```
 
 Après l'avoir fait, vous pourrez flasher ce fichier `.zip` via la fonctionnalité de flash des environnements de récupération tiers. APatch sera automatiquement désinstallé, tout comme Magisk.
+
 ::: tip Astuce
 Tout comme la fonctionnalité Flash, la commande `adb sideload` fournie par l'environnement de récupération Android est aussi supportée.
 :::
